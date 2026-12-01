@@ -673,9 +673,9 @@
 
   function refsRailHtml(c) {
     if (!c.refs || !c.refs.length) return "";
-    var html = '<div class="railrefs"><h4>原始资料 <span>' + c.refs.length + '</span></h4><div class="reflist rail">';
+    var html = '<div class="toc-sec"><div class="railrefs"><h4>原始资料 <span>' + c.refs.length + '</span></h4><div class="reflist rail">';
     c.refs.forEach(function (r) { html += refLink(r, false); });
-    html += '</div><a class="railmore" href="#/resources">全部资料 →</a></div>';
+    html += '</div><a class="railmore" href="#/resources">全部资料 →</a></div></div>';
     return html;
   }
 
@@ -883,10 +883,11 @@
 
   function tocHtml(c) {
     if (!c.toc || !c.toc.length) return "";
-    var html = "<h4>本章目录</h4>";
+    var html = '<div class="toc-sec"><h4>本章目录</h4>';
     c.toc.forEach(function (t) {
       html += '<a href="#/ch/' + c.num + "~" + encodeURIComponent(t.id) + '" data-anchor="' + esc(t.id) + '" class="lv' + t.level + '">' + esc(t.text) + "</a>";
     });
+    html += "</div>";
     return html;
   }
 
