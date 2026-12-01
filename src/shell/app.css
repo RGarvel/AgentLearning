@@ -1,5 +1,6 @@
 /* ============ tokens ============ */
 :root {
+  color-scheme: light;
   --bg: #f7f7f5;
   --bg-elev: #ffffff;
   --bg-soft: #efefec;
@@ -25,6 +26,7 @@
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 html[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0f1215;
   --bg-elev: #151a1f;
   --bg-soft: #1b2127;
@@ -44,7 +46,37 @@ html[data-theme="dark"] {
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* ============ scrollbars：全站统一细条 + 跟随主题 ============ */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 10px;
+}
+*::-webkit-scrollbar-thumb:hover { background: var(--text-dim); background-clip: content-box; border: 3px solid transparent; }
+/* 侧栏、目录、右侧引用栏的滚动条：常态淡出、悬停浮现，避免三根竖条抢眼 */
+.sidebar, .toc, .reflist.rail {
+  scrollbar-color: transparent transparent;
+}
+.sidebar::-webkit-scrollbar-thumb, .toc::-webkit-scrollbar-thumb, .reflist.rail::-webkit-scrollbar-thumb {
+  background: transparent; border: 0; background-clip: border-box;
+}
+.sidebar:hover, .toc:hover, .reflist.rail:hover {
+  scrollbar-color: var(--line-strong) transparent;
+}
+.sidebar:hover::-webkit-scrollbar-thumb, .toc:hover::-webkit-scrollbar-thumb, .reflist.rail:hover::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 8px;
+}
+html { scroll-behavior: smooth; background: var(--bg); }
 html, body { height: 100%; }
 body {
   margin: 0;
@@ -54,10 +86,12 @@ body {
   font-size: 16px;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
 }
 a { color: var(--accent-text); text-decoration: none; }
 a:hover { text-decoration: underline; }
 button { font-family: inherit; }
+::selection { background: color-mix(in srgb, var(--accent) 26%, transparent); color: var(--text); }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--bg-elev); padding: 8px 12px; border-radius: 8px; z-index: 99; }
 .skip:focus { left: 8px; }
 
