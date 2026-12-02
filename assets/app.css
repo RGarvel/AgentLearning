@@ -189,6 +189,7 @@ button { font-family: inherit; }
   flex: 1 1 50%;
   min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   overscroll-behavior: contain;
   padding-right: 4px;
 }
@@ -374,14 +375,14 @@ kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line-st
 .reflist { display: flex; flex-direction: column; gap: 1px; }
 .reflist.rail { padding-right: 2px; }
 .reflist.wide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 12px; min-width: 0; }
-.ref { display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 6px; color: var(--text-soft); font-size: 12px; line-height: 1.45; }
+.ref { display: flex; align-items: flex-start; gap: 6px; padding: 4px 6px; border-radius: 6px; color: var(--text-soft); font-size: 12px; line-height: 1.45; }
 .ref:hover { background: var(--bg-soft); color: var(--text); text-decoration: none; }
 .rk { flex: none; font-size: 10px; font-weight: 650; padding: 0 5px; border-radius: 4px; line-height: 16px; letter-spacing: .02em; }
 .rk-doc { color: var(--accent-text); background: var(--accent-soft); }
 .rk-example { color: var(--warn); background: color-mix(in srgb, var(--warn) 13%, transparent); }
 .rk-src { color: var(--text-soft); background: var(--bg-soft); border: 1px solid var(--line); }
 .rk-other { color: var(--text-dim); background: var(--bg-soft); }
-.rp { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono); font-size: 11.2px; }
+.rp { flex: 1; min-width: 0; font-family: var(--mono); font-size: 11.2px; white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
 .rx { flex: none; font-size: 10.5px; opacity: .3; }
 .ref:hover .rx { opacity: .95; color: var(--accent); }
 .railmore { display: inline-block; margin-top: 8px; font-size: 11.5px; color: var(--text-dim); }
